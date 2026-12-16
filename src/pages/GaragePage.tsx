@@ -10,6 +10,7 @@ import { CARS, LEVEL_PRICE, PACK_PRICE, PASS_PRICE, ownedCarIds, shopCallData, t
 import { formatAmount } from "../lib/format";
 import { gdAllowance, isCancelled, payProblem, shopPayment } from "../lib/payment";
 import { selectedCar, setSelectedCar } from "../lib/playStore";
+import { track } from "../lib/track";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
@@ -116,6 +117,7 @@ export default function GaragePage() {
   }
 
   function succeed(buy: Buy, priceLabel: string) {
+    track("purchase", { item: buy.label, kind: buy.kind });
     setDone(buy.label + " is yours for " + priceLabel + ".");
     setProblem(null);
     setFailed(null);
