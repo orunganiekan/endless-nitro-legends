@@ -34,7 +34,7 @@ export function InfoPage({ kind }: { kind: InfoKind }) {
     return (
       <Page title={"About " + a.name}>
         <p>{a.tagline}</p>
-        <p>{a.name} is made by {a.publisher}. It works inside MiniPay and takes payments in dollar coins.</p>
+        <p>{a.name} is made by {a.publisher}. Racing is free and needs no wallet. Cars, score levels, power packs and the season pass are bought with G$ (GoodDollar) on Celo, in MiniPay or any Celo wallet.</p>
       </Page>
     );
   }
@@ -54,7 +54,8 @@ export function InfoPage({ kind }: { kind: InfoKind }) {
     return (
       <Page title="Terms">
         <p>{a.name} is run by {a.publisher}. It is not run by Opera or MiniPay.</p>
-        <p>Payments are sent from your own MiniPay wallet. You confirm every payment yourself, and this app cannot take money from your wallet without it.</p>
+        <p>Payments are made in G$ from your own wallet. You confirm every payment yourself, and this app cannot take money from your wallet without it.</p>
+        <p>Scores you post are public with the name you type. We may remove names or scores that are abusive or look faked.</p>
         <p>A payment that has gone through cannot be undone by this app. Check the amount before you confirm.</p>
         <p>The app is offered as it is, and it may change or stop. These are plain-words terms, not legal advice.</p>
       </Page>

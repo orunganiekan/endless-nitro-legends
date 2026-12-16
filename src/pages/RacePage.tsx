@@ -8,6 +8,7 @@ import { GAME_W, GAME_H, POWER_INFO, createRacer, drawRacer, drawShowroom, score
 import { carById, ownedCarIds } from "../game/cars";
 import { bestScore, racerName, saveBestScore, saveRacerName, selectedCar } from "../lib/playStore";
 import { guestName } from "../lib/board";
+import { track } from "../lib/track";
 import { useGarage } from "../lib/useGarage";
 import { useHighScores } from "../lib/useHighScores";
 import { useWallet } from "../lib/useWallet";
@@ -84,6 +85,7 @@ export default function RacePage() {
     finishing.current = true;
     setFinalScore(score);
     setScreen("over");
+    track("run_over", { score });
     sfx.lose();
     setNewBest(saveBestScore(score));
     setBest(bestScore());
@@ -95,6 +97,7 @@ export default function RacePage() {
       saveRacerName(value.racer);
       setPostedAs(value.racer);
       setPosted(true);
+      track("score_posted", { score: finalScore });
     },
     [board, finalScore, activeCar.id, garage.level],
   );
@@ -122,6 +125,7 @@ export default function RacePage() {
     setFinalScore(0);
     setScreen("playing");
     sfx.tap();
+    track("run_start", { car: activeCar.id, level: garage.level, wallet: Boolean(account), pack: powerPack });
   }, [activeCar.id, account, garage.hasPass, garage.level, garage.packs, packTx, refresh, shopAddress, usePack]);
 
   const onFrame = useCallback(
