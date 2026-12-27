@@ -1,38 +1,48 @@
-import { useCallback, useMemo, useState } from "react";
-import { useCollection } from "./useDb";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { listScores } from "./api";
 import { bestPerRacer, type PostableScore, type TimedScore } from "./board";
 import { ownRuns, postScore, type Run } from "./scoreboard";
 
 /**
  * The shared high score board: one row per racer, their best posted run. Reading needs no wallet and
- * no sign-in, so free players see the board and can post to it. The newest 100 runs are read (the
- * most one read may ask for) and sorted here, and runs posted from this phone are merged in, so a
- * failed read never leaves you with nothing.
+ * no sign-in, so free players see the board and can post to it. The server returns each racer's best
+ * run, and runs posted from this phone are merged in, so a failed read never leaves you with nothing.
  */
 export function useHighScores(keep = 10) {
-  const list = useCollection<TimedScore>("scores", { limit: 100 });
+  const [fromServer, setFromServer] = useState<TimedScore[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [justPosted, setJustPosted] = useState<TimedScore[]>([]);
 
-  const rows = useMemo<PostableScore[]>(() => {
-    const fromServer: TimedScore[] = list.records.map((r) => ({
-      racer: String(r.value.racer ?? ""),
-      score: Number(r.value.score) || 0,
-      car: Number(r.value.car) || 1,
-      level: Number(r.value.level) || 0,
-      updatedAt: r.updatedAt,
-    }));
-    return bestPerRacer([...justPosted, ...ownRuns(), ...fromServer], keep);
-  }, [list.records, justPosted, keep]);
+  const refresh = useCallback(async () => {
+    try {
+      setFromServer(await listScores(keep));
+      setError(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Couldn't load the board.");
+    } finally {
+      setLoading(false);
+    }
+  }, [keep]);
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  const rows = useMemo<PostableScore[]>(
+    () => bestPerRacer([...justPosted, ...ownRuns(), ...fromServer], keep),
+    [fromServer, justPosted, keep],
+  );
 
   const post = useCallback(
     async (name: string, run: Run) => {
       const saved = await postScore(name, run);
       setJustPosted((prev) => [...prev, { ...saved, updatedAt: new Date().toISOString() }]);
-      await list.refresh();
+      await refresh();
       return saved;
     },
-    [list],
+    [refresh],
   );
 
-  return { rows, loading: list.loading, error: list.error, refresh: list.refresh, post };
+  return { rows, loading, error, refresh, post };
 }

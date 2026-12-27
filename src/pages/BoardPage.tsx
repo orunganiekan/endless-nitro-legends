@@ -96,7 +96,7 @@ export default function BoardPage() {
       )}
 
       <Notice tone="info">
-        <p className="text-xs">Scores are posted by players' own phones, so play fair. Garage purchases are in G$ on Celo; a season pass adds +25% to your score.</p>
+        <p className="text-xs">The server refuses scores a run could not have earned, but play fair. Garage purchases are in G$ on Celo; a season pass adds +25% to your score.</p>
       </Notice>
     </div>
   );

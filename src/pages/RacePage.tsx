@@ -9,6 +9,7 @@ import { carById, ownedCarIds } from "../game/cars";
 import { bestScore, racerName, saveBestScore, saveRacerName, selectedCar } from "../lib/playStore";
 import { guestName } from "../lib/board";
 import { track } from "../lib/track";
+import { beginRun } from "../lib/api";
 import { useGarage } from "../lib/useGarage";
 import { useHighScores } from "../lib/useHighScores";
 import { useWallet } from "../lib/useWallet";
@@ -125,6 +126,7 @@ export default function RacePage() {
     setFinalScore(0);
     setScreen("playing");
     sfx.tap();
+    beginRun();
     track("run_start", { car: activeCar.id, level: garage.level, wallet: Boolean(account), pack: powerPack });
   }, [activeCar.id, account, garage.hasPass, garage.level, garage.packs, packTx, refresh, shopAddress, usePack]);
 

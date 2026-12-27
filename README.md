@@ -39,7 +39,8 @@ A free, tap-to-play endless racer on Celo. Dodge traffic, grab coins, climb the 
 Early, and built in the open.
 
 - **Working:** the game, the Garage shop paid in G$, and the free-play high score board.
-- **Not built yet:** G$ rewards (the shop takes G$ in, and nothing pays players out), verified scores on the board, and daily or weekly challenges.
+- **Partly built:** the high score board runs on our own server, which refuses scores a run could not have earned. It cannot yet verify levels or tie names to wallets.
+- **Not built yet:** G$ rewards (the shop takes G$ in, and nothing pays players out) and daily or weekly challenges.
 - **Planned:** challenges, score verification, G$ rewards, and naira cash-out and top-up through GoodCash.
 
 ## Development notes

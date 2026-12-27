@@ -7,4 +7,6 @@ export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
   build: { outDir: "dist", sourcemap: false },
+  // npm run dev talks to the local backend (node server/index.mjs).
+  server: { proxy: { "/api": "http://127.0.0.1:8787" } },
 });
