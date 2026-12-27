@@ -44,4 +44,4 @@ Early, and built in the open.
 
 ## Development notes
 
-Neon Drift was started on [GoodBuild](https://goodbuildit.xyz) and is now maintained directly in this repo. Files in `src/contracts` and `src/lib/goodbuild` come from GoodBuild's tooling, and the high score board is stored through GoodBuild's data service. A standalone local build is not set up yet.
+Neon Drift was started on [GoodBuild](https://goodbuildit.xyz) and is now maintained directly in this repo. It now has its own build (`npm run build`) and a deploy workflow, see [docs/DEPLOY.md](docs/DEPLOY.md). Files in `src/contracts` and `src/lib/goodbuild` come from GoodBuild's tooling, and the high score board is stored through GoodBuild's data service. A standalone local build is not set up yet.
